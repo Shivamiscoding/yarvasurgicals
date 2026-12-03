@@ -185,7 +185,11 @@ export default function InteractiveLogo({ loaded = true }) {
         {/* The Transparent Logo Image with 3D Depth */}
         <motion.img
           src="/images/yarva-logo.png"
-          alt="Yarva Surgicals"
+          alt="Yarva Surgicals emblem and logo"
+          width="1024"
+          height="1024"
+          fetchPriority="high"
+          decoding="async"
           className="relative w-full h-auto object-contain select-none z-10"
           style={{
             transform: 'translateZ(24px)',
@@ -194,9 +198,9 @@ export default function InteractiveLogo({ loaded = true }) {
               : 'drop-shadow(0 8px 24px rgba(1,50,93,0.10))',
             transition: 'filter 0.3s ease',
           }}
-          initial={{ scale: 0.93, opacity: 0, y: 12 }}
-          animate={loaded ? { scale: 1, opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ scale: 0.97, y: 6 }}
+          animate={loaded ? { scale: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         />
 
         {/* Interactive Click Ripple Waves */}

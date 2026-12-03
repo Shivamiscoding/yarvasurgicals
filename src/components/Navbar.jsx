@@ -2,9 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { COMPANY } from '../data/products';
 
-export default function Navbar({ onOpenEnquiryModal }) {
+export default function Navbar({ onOpenEnquiryModal, onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const handleNavClick = (e, href) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(href);
+    }
+    setMobileMenuOpen(false);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -24,11 +32,18 @@ export default function Navbar({ onOpenEnquiryModal }) {
         <div className="h-20 flex items-center justify-between gap-6">
 
           {/* Brand */}
-          <a href="#" className="flex items-center gap-3 shrink-0 group">
+          <a
+            href="/"
+            onClick={(e) => handleNavClick(e, '/')}
+            className="flex items-center gap-3 shrink-0 group"
+          >
             <div className="relative w-10 h-10 flex items-center justify-center">
               <img
                 src="/images/yarva-logo.png"
-                alt="Yarva Surgicals"
+                alt="Yarva Surgicals logo"
+                width="40"
+                height="40"
+                decoding="async"
                 className="w-full h-full object-contain"
                 style={{ filter: 'drop-shadow(0 1px 4px rgba(1,50,93,0.15))' }}
               />
@@ -44,15 +59,16 @@ export default function Navbar({ onOpenEnquiryModal }) {
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-1">
             {[
-              { label: 'Products', href: '#products' },
-              { label: 'About Us', href: '#about' },
-              { label: 'Contact', href: '#address' },
+              { label: 'Products', href: '/products' },
+              { label: 'About Us', href: '/about' },
+              { label: 'Contact', href: '/contact' },
             ].map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
+                onClick={(e) => handleNavClick(e, href)}
                 className="relative px-4 py-2 text-[13px] font-semibold text-slate-600 hover:text-[#01325d] transition-colors duration-200 rounded-lg hover:bg-slate-50"
               >
                 {label}
@@ -63,7 +79,10 @@ export default function Navbar({ onOpenEnquiryModal }) {
           {/* Mobile Controls */}
           <div className="flex md:hidden items-center gap-2">
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
               className="p-2.5 text-slate-600 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition-colors"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -75,16 +94,16 @@ export default function Navbar({ onOpenEnquiryModal }) {
 
       {/* Mobile Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-xl border-t border-slate-100 px-6 py-5 space-y-1 shadow-xl animate-fade-in-up">
+        <nav aria-label="Mobile navigation" className="md:hidden bg-white/95 backdrop-blur-xl border-t border-slate-100 px-6 py-5 space-y-1 shadow-xl animate-fade-in-up">
           {[
-            { label: 'Products', href: '#products' },
-            { label: 'About Us', href: '#about' },
-            { label: 'Contact', href: '#address' },
+            { label: 'Products', href: '/products' },
+            { label: 'About Us', href: '/about' },
+            { label: 'Contact', href: '/contact' },
           ].map(({ label, href }) => (
             <a
               key={label}
               href={href}
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => handleNavClick(e, href)}
               className="block py-3 px-4 text-sm font-semibold text-slate-700 hover:text-[#01325d] hover:bg-slate-50 rounded-xl transition-colors"
             >
               {label}
@@ -92,6 +111,7 @@ export default function Navbar({ onOpenEnquiryModal }) {
           ))}
           <div className="pt-3 border-t border-slate-100">
             <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenEnquiryModal();
@@ -102,7 +122,7 @@ export default function Navbar({ onOpenEnquiryModal }) {
               <ArrowRight className="w-4 h-4 text-teal-300" />
             </button>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

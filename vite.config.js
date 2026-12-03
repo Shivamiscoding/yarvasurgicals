@@ -18,6 +18,11 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 1500,
+    modulePreload: {
+      resolveDependencies(filename, deps) {
+        return deps.filter((dep) => !dep.includes('r3f') && !dep.includes('FloatingObjects3D'));
+      },
+    },
     rollupOptions: {
       output: {
         manualChunks(id) {

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://yarvasurgicals.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://yarvasurgicals.com/images/yarva-logo.jpg</image:loc>
+      <image:title>Yarva Surgicals — Surgical &amp; Wound Care Supplies</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/products</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/about</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/contact</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/products/cotton-roll</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://yarvasurgicals.com/images/cotton-roll.jpg</image:loc>
+      <image:title>Absorbent Cotton Roll — Yarva Surgicals</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/products/gamjee-roll</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://yarvasurgicals.com/images/gamjee-roll.jpg</image:loc>
+      <image:title>Gamjee Roll — Yarva Surgicals</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/products/cotton-balls</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://yarvasurgicals.com/images/cotton-balls.jpg</image:loc>
+      <image:title>Cotton Balls — Yarva Surgicals</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/products/gauze-swabs</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://yarvasurgicals.com/images/gauze-swabs-new.jpg</image:loc>
+      <image:title>Gauze Swabs — Yarva Surgicals</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/products/crepe-bandage</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://yarvasurgicals.com/images/crepe-bandage-new.jpg</image:loc>
+      <image:title>Crepe Bandage — Yarva Surgicals</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/products/cotton-bandage-roll</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://yarvasurgicals.com/images/cotton-bandage-roll.jpg</image:loc>
+      <image:title>Cotton Bandage Roll — Yarva Surgicals</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/products/examination-gloves</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://yarvasurgicals.com/images/nitrile-gloves.jpg</image:loc>
+      <image:title>Examination Gloves (Latex &amp; Nitrile) — Yarva Surgicals</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/products/surgical-masks</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://yarvasurgicals.com/images/surgical-masks.jpg</image:loc>
+      <image:title>Surgical Masks (3-Ply) — Yarva Surgicals</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/products/disposable-caps</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://yarvasurgicals.com/images/bouffant-caps.jpg</image:loc>
+      <image:title>Disposable Caps (Bouffant &amp; Surgeon) — Yarva Surgicals</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://yarvasurgicals.com/products/adhesive-bandage-strips</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://yarvasurgicals.com/images/adhesive-bandage-strips.jpg</image:loc>
+      <image:title>Adhesive Bandage Strips — Yarva Surgicals</image:title>
+    </image:image>
+  </url>
+</urlset>

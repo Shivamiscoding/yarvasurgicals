@@ -182,7 +182,12 @@ export default function EnquiryModal({ isOpen, onClose, defaultProduct = null })
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="enquiry-modal-title"
+        className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+      >
         {/* Backdrop */}
         <motion.div
           className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
@@ -210,7 +215,7 @@ export default function EnquiryModal({ isOpen, onClose, defaultProduct = null })
               <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[#157e93] mb-5">
                 Yarva Surgicals
               </span>
-              <h2 className="font-['Outfit'] text-2xl font-extrabold text-white leading-tight">
+              <h2 id="enquiry-modal-title" className="font-['Outfit'] text-2xl font-extrabold text-white leading-tight">
                 Request a Product Enquiry
               </h2>
               <p className="mt-3 text-xs text-white/50 leading-relaxed">
@@ -248,9 +253,9 @@ export default function EnquiryModal({ isOpen, onClose, defaultProduct = null })
                     <WhatsAppIcon className="w-9 h-9" />
                   </div>
                   <div>
-                    <h4 className="font-['Outfit'] text-xl font-bold text-[#01325d]">
+                    <h3 className="font-['Outfit'] text-xl font-bold text-[#01325d]">
                       Enquiry Prepared!
-                    </h4>
+                    </h3>
                     <p className="text-sm text-slate-600 mt-1.5 leading-relaxed max-w-sm mx-auto">
                       WhatsApp has been launched with your enquiry for{' '}
                       <strong className="text-[#01325d]">{form.products.join(', ')}</strong>.
@@ -291,9 +296,9 @@ export default function EnquiryModal({ isOpen, onClose, defaultProduct = null })
                     <Mail className="w-8 h-8" />
                   </div>
                   <div>
-                    <h4 className="font-['Outfit'] text-xl font-bold text-[#01325d]">
+                    <h3 className="font-['Outfit'] text-xl font-bold text-[#01325d]">
                       Enquiry Ready to Send!
-                    </h4>
+                    </h3>
                     <p className="text-sm text-slate-600 mt-1.5 leading-relaxed max-w-sm mx-auto">
                       Your enquiry for <strong className="text-[#01325d]">{form.products.join(', ')}</strong> is addressed to{' '}
                       <strong className="text-slate-800">{TARGET_EMAIL}</strong>.

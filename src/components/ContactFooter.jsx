@@ -2,8 +2,21 @@ import React from 'react';
 import { MapPin, Mail, Phone, ArrowUp, ExternalLink } from 'lucide-react';
 import { COMPANY, PRODUCTS } from '../data/products';
 
-export default function ContactFooter({ onOpenEnquiryModal }) {
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+export default function ContactFooter({ onOpenEnquiryModal, onNavigate }) {
+  const scrollToTop = () => {
+    if (onNavigate) {
+      onNavigate('/');
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLink = (e, href) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(href);
+    }
+  };
 
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.address)}`;
 
@@ -17,13 +30,17 @@ export default function ContactFooter({ onOpenEnquiryModal }) {
             <div className="flex items-center gap-3">
               <img
                 src="/images/yarva-logo.png"
-                alt="Yarva Surgicals"
+                alt="Yarva Surgicals logo"
+                width="40"
+                height="40"
+                loading="lazy"
+                decoding="async"
                 className="w-10 h-10 object-contain brightness-0 invert"
               />
               <div>
-                <h3 className="text-base font-extrabold tracking-tight font-['Outfit']">
+                <p className="text-base font-extrabold tracking-tight font-['Outfit']">
                   YARVA <span className="text-teal-300">SURGICALS</span>
-                </h3>
+                </p>
                 <p className="text-[9px] text-teal-300/80 font-semibold tracking-[0.14em] uppercase">
                   {COMPANY.tagline}
                 </p>
@@ -36,13 +53,17 @@ export default function ContactFooter({ onOpenEnquiryModal }) {
 
           {/* Products */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">
               Products
-            </h4>
+            </h2>
             <ul className="space-y-1.5">
               {PRODUCTS.map((p) => (
                 <li key={p.id}>
-                  <a href="#products" className="text-xs text-slate-300 hover:text-white transition-colors">
+                  <a
+                    href={`/products/${p.id}`}
+                    onClick={(e) => handleLink(e, `/products/${p.id}`)}
+                    className="text-xs text-slate-300 hover:text-white transition-colors"
+                  >
                     {p.name}
                   </a>
                 </li>
@@ -52,24 +73,29 @@ export default function ContactFooter({ onOpenEnquiryModal }) {
 
           {/* Quick Links */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">
               Quick Links
-            </h4>
+            </h2>
             <ul className="space-y-1.5">
               {[
-                { label: 'Home', href: '#' },
-                { label: 'Our Catalogue', href: '#products' },
-                { label: 'About Us', href: '#about' },
-                { label: 'Contact', href: '#address' },
+                { label: 'Home', href: '/' },
+                { label: 'Our Catalogue', href: '/products' },
+                { label: 'About Us', href: '/about' },
+                { label: 'Contact', href: '/contact' },
               ].map(({ label, href }) => (
                 <li key={label}>
-                  <a href={href} className="text-xs text-slate-300 hover:text-white transition-colors">
+                  <a
+                    href={href}
+                    onClick={(e) => handleLink(e, href)}
+                    className="text-xs text-slate-300 hover:text-white transition-colors"
+                  >
                     {label}
                   </a>
                 </li>
               ))}
               <li>
                 <button
+                  type="button"
                   onClick={onOpenEnquiryModal}
                   className="text-xs text-teal-300 hover:text-teal-200 font-semibold cursor-pointer transition-colors"
                 >
@@ -81,34 +107,34 @@ export default function ContactFooter({ onOpenEnquiryModal }) {
 
           {/* Contact Info */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">
+            <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-teal-300">
               Contact
-            </h4>
+            </h2>
             <ul className="space-y-3 text-xs text-slate-300">
               <li className="flex items-start gap-2.5">
-                <MapPin className="w-3.5 h-3.5 text-teal-300 mt-0.5 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-teal-300 mt-0.5 shrink-0" aria-hidden="true" />
                 <a
                   href={mapsUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="hover:text-white transition-colors leading-relaxed"
                 >
-                  {COMPANY.address}
+                  <address className="not-italic inline">{COMPANY.address}</address>
                   <span className="flex items-center gap-1 text-teal-300 text-[10px] font-semibold mt-1 hover:underline">
-                    Open in Maps <ExternalLink className="w-2.5 h-2.5" />
+                    Open in Maps <ExternalLink className="w-2.5 h-2.5" aria-hidden="true" />
                   </span>
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="w-3.5 h-3.5 text-teal-300 shrink-0" />
-                <a href="mailto:yarvasurgical26@gmail.com" className="hover:text-white transition-colors">
-                  yarvasurgical26@gmail.com
+                <Mail className="w-3.5 h-3.5 text-teal-300 shrink-0" aria-hidden="true" />
+                <a href={`mailto:${COMPANY.email}`} className="hover:text-white transition-colors">
+                  {COMPANY.email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-3.5 h-3.5 text-teal-300 shrink-0" />
-                <a href="tel:+918265096707" className="hover:text-white transition-colors">
-                  +91 8265096707
+                <Phone className="w-3.5 h-3.5 text-teal-300 shrink-0" aria-hidden="true" />
+                <a href={`tel:${COMPANY.phoneE164}`} className="hover:text-white transition-colors">
+                  {COMPANY.phone}
                 </a>
               </li>
             </ul>

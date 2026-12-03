@@ -51,6 +51,7 @@ export default function AboutShowcase() {
                 ref={videoRef}
                 src="/videos/trailer.mp4"
                 poster="/videos/trailer-poster.jpg"
+                title="Yarva Surgicals overview video"
                 className="h-full w-full object-cover"
                 playsInline
                 preload="metadata"
@@ -133,17 +134,17 @@ export default function AboutShowcase() {
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: 0.18 }}
             >
               <div className="rounded-2xl bg-white px-5 py-5 shadow-sm ring-1 ring-slate-100">
-                <span className="mb-2.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#157e93]">
+                <h3 className="mb-2.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#157e93]">
                   Our Vision
-                </span>
+                </h3>
                 <p className="text-sm leading-6 text-[#01325d]">
                   To contribute to a healthier tomorrow by supporting access to essential healthcare supplies.
                 </p>
               </div>
               <div className="rounded-2xl bg-white px-5 py-5 shadow-sm ring-1 ring-slate-100">
-                <span className="mb-2.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#157e93]">
+                <h3 className="mb-2.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#157e93]">
                   Our Mission
-                </span>
+                </h3>
                 <p className="text-sm leading-6 text-[#01325d]">
                   To develop trusted relationships with healthcare providers and channel partners through responsive service and a consistent focus on quality.
                 </p>

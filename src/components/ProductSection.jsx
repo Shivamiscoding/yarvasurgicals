@@ -47,8 +47,28 @@ function ProductDetailModal({ product, onClose, onOpenEnquiry }) {
     product.variantDetails ? product.variantDetails[0].name : null
   );
 
+  const activeDetails = product.variantDetails?.find((v) => v.image === activeImage);
+  const imgWidth = activeDetails?.imageWidth || product.imageWidth;
+  const imgHeight = activeDetails?.imageHeight || product.imageHeight;
+
+  useEffect(() => {
+    setActiveImage(product.image);
+    setActiveVariant(product.variantDetails ? product.variantDetails[0].name : null);
+  }, [product]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
+
   return (
     <motion.div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="product-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -70,11 +90,16 @@ function ProductDetailModal({ product, onClose, onOpenEnquiry }) {
           <img
             key={activeImage}
             src={activeImage}
-            alt={product.name}
+            alt={`${activeVariant || product.name} — ${product.category} by Yarva Surgicals`}
+            width={imgWidth}
+            height={imgHeight}
+            decoding="async"
             className="max-h-full max-w-full object-contain transition-all duration-300"
           />
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close product details"
             className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/95 shadow-sm flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -107,7 +132,7 @@ function ProductDetailModal({ product, onClose, onOpenEnquiry }) {
         <div className="p-7 sm:p-9 space-y-7">
           {/* Name */}
           <div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#01325d] font-['Outfit'] leading-tight mb-1">
+            <h3 id="product-modal-title" className="text-2xl sm:text-3xl font-extrabold text-[#01325d] font-['Outfit'] leading-tight mb-1">
               {product.name}
             </h3>
           </div>
@@ -234,12 +259,36 @@ function ProductDetailModal({ product, onClose, onOpenEnquiry }) {
 }
 
 /* ─── Gallery ─── */
-export default function ProductSection({ onOpenEnquiryModal }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [modalProduct, setModalProduct] = useState(null);
+export default function ProductSection({
+  onOpenEnquiryModal,
+  activeProductId = null,
+  onSelectProduct,
+  onCloseProduct,
+}) {
+  const [activeIndex, setActiveIndex] = useState(() => {
+    if (!activeProductId) return 0;
+    const idx = PRODUCTS.findIndex((p) => p.id === activeProductId);
+    return idx >= 0 ? idx : 0;
+  });
+  const [modalProduct, setModalProduct] = useState(() => {
+    if (!activeProductId) return null;
+    return PRODUCTS.find((p) => p.id === activeProductId) || null;
+  });
   const count = PRODUCTS.length;
   const dragStartX = useRef(0);
   const isDragging = useRef(false);
+
+  useEffect(() => {
+    if (!activeProductId) {
+      setModalProduct(null);
+      return;
+    }
+    const idx = PRODUCTS.findIndex((p) => p.id === activeProductId);
+    if (idx >= 0) {
+      setActiveIndex(idx);
+      setModalProduct(PRODUCTS[idx]);
+    }
+  }, [activeProductId]);
 
   const triggerSound = useCallback(() => {
     soundManager.init();
@@ -380,8 +429,12 @@ export default function ProductSection({ onOpenEnquiryModal }) {
                 cursor: 'pointer',
               }}
               onClick={() => {
-                if (isCenter) setModalProduct(product);
-                else goTo(idx);
+                if (isCenter) {
+                  setModalProduct(product);
+                  onSelectProduct?.(product);
+                } else {
+                  goTo(idx);
+                }
               }}
             >
               {/* Image area */}
@@ -391,7 +444,11 @@ export default function ProductSection({ onOpenEnquiryModal }) {
               >
                 <img
                   src={product.image}
-                  alt={product.name}
+                  alt={`${product.name} — ${product.category} by Yarva Surgicals`}
+                  width={product.imageWidth}
+                  height={product.imageHeight}
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
                   className="max-h-full max-w-full object-contain pointer-events-none"
                   draggable={false}
                 />
@@ -487,7 +544,10 @@ export default function ProductSection({ onOpenEnquiryModal }) {
         {modalProduct && (
           <ProductDetailModal
             product={modalProduct}
-            onClose={() => setModalProduct(null)}
+            onClose={() => {
+              setModalProduct(null);
+              onCloseProduct?.();
+            }}
             onOpenEnquiry={onOpenEnquiryModal}
           />
         )}

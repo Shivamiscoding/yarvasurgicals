@@ -4,6 +4,8 @@ export const PRODUCTS = [
     name: 'Absorbent Cotton Roll',
     category: 'Medical Cotton & Wound-Care Supplies',
     image: '/images/cotton-roll.jpg',
+    imageWidth: 571,
+    imageHeight: 1024,
     description:
       'Soft, absorbent cotton intended for routine medical, nursing, and personal care applications where absorbent cotton is appropriate.',
     applications: [
@@ -20,6 +22,8 @@ export const PRODUCTS = [
     name: 'Gamjee Roll',
     category: 'Absorbent Wound-Dressing Material',
     image: '/images/gamjee-roll.jpg',
+    imageWidth: 571,
+    imageHeight: 1024,
     description:
       'A padded dressing material generally made using an absorbent cotton layer with an appropriate covering.',
     applications: [
@@ -36,6 +40,8 @@ export const PRODUCTS = [
     name: 'Cotton Balls',
     category: 'Medical Cotton Supplies',
     image: '/images/cotton-balls.jpg',
+    imageWidth: 768,
+    imageHeight: 689,
     description:
       'Cotton formed into small, soft balls suitable for cleaning, application, and routine healthcare tasks.',
     applications: [
@@ -52,6 +58,8 @@ export const PRODUCTS = [
     name: 'Gauze Swabs',
     category: 'Wound Dressing & Absorbent Gauze Products',
     image: '/images/gauze-swabs-new.jpg',
+    imageWidth: 1024,
+    imageHeight: 682,
     description:
       'Folded gauze pieces intended for appropriate wound-care, cleaning and dressing applications.',
     applications: [
@@ -68,6 +76,8 @@ export const PRODUCTS = [
     name: 'Crepe Bandage',
     category: 'Elastic Support & Bandaging Products',
     image: '/images/crepe-bandage-new.jpg',
+    imageWidth: 571,
+    imageHeight: 1024,
     description:
       'A stretchable bandage designed to provide support and help secure dressings when used appropriately.',
     applications: [
@@ -84,6 +94,8 @@ export const PRODUCTS = [
     name: 'Cotton Bandage Roll',
     category: 'Bandaging & Dressing Accessories',
     image: '/images/cotton-bandage-roll.jpg',
+    imageWidth: 571,
+    imageHeight: 1024,
     description:
       'A cotton bandage roll for suitable dressing, wrapping, and bandaging applications.',
     applications: [
@@ -100,11 +112,13 @@ export const PRODUCTS = [
     name: 'Examination Gloves',
     category: 'Medical Gloves & Protective Supplies',
     image: '/images/nitrile-gloves.jpg',
+    imageWidth: 571,
+    imageHeight: 1024,
     variantBadge: 'Latex & Nitrile',
     variants: ['Latex Gloves', 'Nitrile Gloves'],
     variantDetails: [
-      { name: 'Nitrile Gloves', image: '/images/nitrile-gloves.jpg' },
-      { name: 'Latex Gloves', image: '/images/latex-gloves.jpg' },
+      { name: 'Nitrile Gloves', image: '/images/nitrile-gloves.jpg', imageWidth: 571, imageHeight: 1024 },
+      { name: 'Latex Gloves', image: '/images/latex-gloves.jpg', imageWidth: 571, imageHeight: 1024 },
     ],
     description:
       'Medical gloves designed for the specific protective purpose indicated by their product classification and labelling.',
@@ -121,6 +135,8 @@ export const PRODUCTS = [
     name: 'Surgical Masks',
     category: 'Medical Face Masks',
     image: '/images/surgical-masks.jpg',
+    imageWidth: 1024,
+    imageHeight: 976,
     variantBadge: '3-Ply Masks',
     variants: ['3-Ply Face Masks'],
     description:
@@ -137,11 +153,13 @@ export const PRODUCTS = [
     name: 'Disposable Caps',
     category: 'Disposable Healthcare & Hygiene Supply',
     image: '/images/bouffant-caps.jpg',
+    imageWidth: 1024,
+    imageHeight: 989,
     variantBadge: 'Bouffant & Surgeon',
     variants: ['Bouffant Caps', 'Surgeon Caps'],
     variantDetails: [
-      { name: 'Bouffant Caps', image: '/images/bouffant-caps.jpg' },
-      { name: 'Surgeon Caps', image: '/images/surgical-caps.jpg' },
+      { name: 'Bouffant Caps', image: '/images/bouffant-caps.jpg', imageWidth: 1024, imageHeight: 989 },
+      { name: 'Surgeon Caps', image: '/images/surgical-caps.jpg', imageWidth: 1024, imageHeight: 988 },
     ],
     description:
       'Single-use head covers designed to cover hair in settings where the product is suitable for the intended hygiene or contamination-control purpose.',
@@ -158,6 +176,8 @@ export const PRODUCTS = [
     name: 'Adhesive Bandage Strips',
     category: 'Minor Wound-Care Products',
     image: '/images/adhesive-bandage-strips.jpg',
+    imageWidth: 571,
+    imageHeight: 1024,
     description:
       'Adhesive strips with a wound-contact pad, intended to cover and protect minor wounds.',
     applications: [
@@ -175,4 +195,13 @@ export const COMPANY = {
   tagline: 'Quality • Care • Better Tomorrow',
   address: 'SHOP NO.1. GR. FLR. GATE NO. 145. 2973/1A. BALAJI NAGAR, PIRANGUT. TAL. MULSHI, DIST. PUNE- 412115',
   business: 'Surgical & Wound Care Supplies',
+  url: 'https://yarvasurgicals.com',
+  email: 'yarvasurgical26@gmail.com',
+  phone: '+91 8265096707',
+  phoneE164: '+918265096707',
+  whatsappNumber: '918265096707',
+  locality: 'Pirangut, Tal. Mulshi, Pune',
+  region: 'Maharashtra',
+  postalCode: '412115',
+  country: 'IN',
 };
