@@ -144,7 +144,9 @@ export default function ContactFooter({ onOpenEnquiryModal, onNavigate }) {
 
         {/* Bottom bar */}
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400">
-          <p>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {COMPANY.name} ({COMPANY.legalName} · LLPIN: {COMPANY.llpin}). All rights reserved.
+          </p>
           <button
             onClick={scrollToTop}
             className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors cursor-pointer group"

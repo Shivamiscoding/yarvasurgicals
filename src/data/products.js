@@ -192,8 +192,11 @@ export const PRODUCTS = [
 
 export const COMPANY = {
   name: 'Yarva Surgicals',
+  legalName: 'Yarva Surgicals LLP',
+  llpin: 'ADA-6362',
   tagline: 'Quality • Care • Better Tomorrow',
   address: 'SHOP NO.1. GR. FLR. GATE NO. 145. 2973/1A. BALAJI NAGAR, PIRANGUT. TAL. MULSHI, DIST. PUNE- 412115',
+  registeredAddress: 'H No 1534 Lawale Phata, Balaji Nagar, Pirangut, Mulshi, Pune, Maharashtra 412115',
   business: 'Surgical & Wound Care Supplies',
   url: 'https://yarvasurgicals.com',
   email: 'yarvasurgical26@gmail.com',

@@ -134,7 +134,7 @@ export function resolveRoute(pathname = '/') {
     path: '/',
     title: 'Yarva Surgicals | Surgical & Wound Care Supplies in Pune, Maharashtra',
     description:
-      'Yarva Surgicals supplies surgical and wound care essentials in Pune, Maharashtra — absorbent cotton rolls, gamjee rolls, gauze swabs, crepe bandages, gloves, and masks.',
+      'Official website of Yarva Surgicals (Yarva Surgicals LLP, Pune) — supplying surgical and wound care essentials in Pirangut, Mulshi, Pune, Maharashtra: absorbent cotton rolls, gamjee rolls, gauze swabs, crepe bandages, gloves, and masks.',
     canonical: `${SITE_URL}/`,
     image: DEFAULT_IMAGE,
     imageAlt: 'Yarva Surgicals logo — Quality, Care, Better Tomorrow',
